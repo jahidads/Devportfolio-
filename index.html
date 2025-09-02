@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developer Portfolio | Terms & Policies</title>
+    <style>
+        /* Global Styles */
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --accent-color: #3b82f6;
+            --text-color: #1f2937;
+            --light-text: #6b7280;
+            --background: #ffffff;
+            --light-background: #f9fafb;
+            --border-color: #e5e7eb;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            --primary-color: #3b82f6;
+            --secondary-color: #60a5fa;
+            --accent-color: #93c5fd;
+            --text-color: #f9fafb;
+            --light-text: #d1d5db;
+            --background: #111827;
+            --light-background: #1f2937;
+            --border-color: #374151;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--background);
+            transition: var(--transition);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--background);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            cursor: pointer;
+            font-size: 1.2rem;
+            margin-left: 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 0;
+            text-align: center;
+            background-color: var(--light-background);
+            border-radius: 0 0 10px 10px;
+            margin-bottom: 40px;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--light-text);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Content Sections */
+        .content-section {
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+
+        .card {
+            background-color: var(--light-background);
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+
+        .card p, .card ul {
+            margin-bottom: 15px;
+            color: var(--light-text);
+        }
+
+        .card ul {
+            padding-left: 20px;
+        }
+
+        .card li {
+            margin-bottom: 8px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--light-background);
+            padding: 40px 0;
+            margin-top: 40px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 20px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: var(--light-text);
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            color: var(--light-text);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                background-color: var(--background);
+                width: 80%;
+                height: calc(100vh - 70px);
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 50px;
+                transition: var(--transition);
+                box-shadow: var(--shadow);
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-links li {
+                margin: 15px 0;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">DevPortfolio</a>
+                <ul class="nav-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#terms">Terms</a></li>
+                    <li><a href="#privacy">Privacy</a></li>
+                    <li><a href="#guide">Web Guide</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="hamburger">☰</div>
+                <button class="theme-toggle">🌙</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Web Developer & Designer</h1>
+            <p>Creating beautiful, functional websites with modern technologies and best practices</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Terms & Conditions Section -->
+        <section id="terms" class="content-section">
+            <h2 class="section-title">Terms & Conditions</h2>
+            <div class="card">
+                <h3>Usage Rights</h3>
+                <p>Visitors may browse and use the content of this website for personal, non-commercial purposes only. Any other use requires explicit written permission.</p>
+            </div>
+            <div class="card">
+                <h3>Intellectual Property</h3>
+                <p>All content on this website, including but not limited to projects, designs, code samples, and articles, is my intellectual property and is protected by copyright laws.</p>
+            </div>
+            <div class="card">
+                <h3>Restrictions</h3>
+                <p>Visitors are not permitted to:</p>
+                <ul>
+                    <li>Copy, reproduce, or distribute content without permission</li>
+                    <li>Claim my work as their own</li>
+                    <li>Use content for commercial purposes without authorization</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Third-Party Content</h3>
+                <p>I am not responsible for the content, accuracy, or practices of third-party websites that may be linked from this portfolio. These links are provided for convenience only.</p>
+            </div>
+        </section>
+
+        <!-- Privacy Policy Section -->
+        <section id="privacy" class="content-section">
+            <h2 class="section-title">Privacy Policy</h2>
+            <div class="card">
+                <h3>Data Collection</h3>
+                <p>I respect your privacy and am committed to protecting your personal data. This website does not automatically capture or store personal information without your consent.</p>
+            </div>
+            <div class="card">
+                <h3>Contact Forms</h3>
+                <p>If you choose to contact me through a form on this website, the information you provide will be used solely for the purpose of responding to your inquiry.</p>
+            </div>
+            <div class="card">
+                <h3>Cookies & Analytics</h3>
+                <p>This website may use cookies and basic analytics to improve user experience and understand how visitors interact with the site. No personally identifiable information is collected through these means.</p>
+            </div>
+            <div class="card">
+                <h3>Your Rights</h3>
+                <p>You have the right to request access to, correction of, or deletion of any personal data you've submitted through this website. Simply contact me to make such a request.</p>
+            </div>
+        </section>
+
+        <!-- Website Creation Guide Section -->
+        <section id="guide" class="content-section">
+            <h2 class="section-title">Website Creation Guide</h2>
+            <div class="card">
+                <h3>1. Planning</h3>
+                <p>Before writing any code, clearly define your website's purpose, target audience, and key objectives. Create a sitemap and outline the content structure.</p>
+            </div>
+            <div class="card">
+                <h3>2. Technology Selection</h3>
+                <p>Choose appropriate technologies based on your needs:</p>
+                <ul>
+                    <li><strong>Simple sites:</strong> HTML, CSS, and JavaScript</li>
+                    <li><strong>Dynamic sites:</strong> React, Vue, or other frameworks</li>
+                    <li><strong>Content-heavy sites:</strong> CMS like WordPress</li>
+                    <li><strong>E-commerce:</strong> Shopify, WooCommerce, or custom solutions</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>3. Design Approach</h3>
+                <p>Adopt a mobile-first design strategy to ensure your website works well on all devices. Focus on:</p>
+                <ul>
+                    <li>Responsive layouts that adapt to different screen sizes</li>
+                    <li>Fast loading times through optimized assets</li>
+                    <li>Intuitive navigation and user experience</li>
+                    <li>Accessibility considerations for all users</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>4. Content Strategy</h3>
+                <p>Create clear, concise, and engaging content that serves your website's purpose. Use:</p>
+                <ul>
+                    <li>High-quality images and visuals</li>
+                    <li>Structured layout with proper hierarchy</li>
+                    <li>Consistent typography and branding</li>
+                    <li>Call-to-action elements where appropriate</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>5. Security Measures</h3>
+                <p>Protect your website and its visitors by implementing:</p>
+                <ul>
+                    <li>HTTPS encryption</li>
+                    <li>Strong passwords and authentication practices</li>
+                    <li>Regular software updates</li>
+                    <li>Secure hosting environment</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>6. Maintenance</h3>
+                <p>Websites require ongoing attention. Regularly:</p>
+                <ul>
+                    <li>Update content to keep it relevant</li>
+                    <li>Refresh design elements to stay current</li>
+                    <li>Test functionality across devices and browsers</li>
+                    <li>Back up your website to prevent data loss</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Navigation</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#terms">Terms & Conditions</a></li>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                        <li><a href="#guide">Website Creation Guide</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect With Me</h3>
+                    <ul class="footer-links">
+                        <li><a href="https://bd.linkedin.com/in/jahidads">LinkedIn</a></li>
+                        <li><a href="https://github.com/jahidads">GitHub</a></li>
+                        <li><a href="https://x.com/jahidads">Twitter</a></li>
+                        <li><a href="https://www.instagram.com/jahidhasan2.0ff/">Instagram</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Information</h3>
+                    <ul class="footer-links">
+                        <li>Email: jahidads@yhaoo.com</li>
+                        <li>Phone: +880 13088 39759</li>
+                        <li>Location: Dhaka, Bangladesh</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Developer Portfolio. Design by Jahid Hasan.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Dark mode toggle
+        const themeToggle = document.querySelector('.theme-toggle');
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            if (document.body.classList.contains('dark-mode')) {
+                themeToggle.textContent = '☀️';
+            } else {
+                themeToggle.textContent = '🌙';
+            }
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+                      </html>
